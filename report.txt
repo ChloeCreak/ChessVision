@@ -1,0 +1,65 @@
+# Chessboard Diagram Assignment Report
+
+## Feature Extraction (Max 200 Words)
+
+As the dataset consists of chessboard images, (typically a regular structure with repetitive patterns), 
+I found Principal Component Analysis (PCA) to be an effective choice for the feature extraction. 
+This approach implemented in the ‘reduce_dimensions()’ function, operates by: normalising the data, 
+calculating the mean and covariance matrix, and determining the eigenvectors. It uses dimensionality 
+reduction, capturing essential features in the data while still removing the noise from the images.
+
+Compared to other methods (LDA, DCT, etc), the main reason I picked PCA was because of its strong 
+ability to capture the most significant variations in the data. By emphasising the principal components, 
+it offers a general-purpose approach that condenses the information, while still maintaining the basic 
+structure. Overall, creating an effective dimensionality reduction approach without introducing unnecessary complexity.
+
+This process is accompanied by two additional functions, ‘process_training_data()’ and ‘images_to_feature_vectors()’. 
+Both have been left unchanged from the original baseline system.py, as they  already complimented my implementation.
+
+Together, my solution formed a successful approach; the PCA-driven reduction, coupled with effective 
+handling of training data, provided a strong foundation for the subsequent classification tasks.
+
+## Square Classifier (Max 200 Words)
+
+For the classifier, I used the K-Nearest Neighbors (K-NN) algorithm. It is implemented in the ‘classify()’ function, 
+with each ‘test sample’ (an individual data point) being assigned a label - based on the majority class among its 
+K-nearest neighbours in the training set. For the value of K I chose 5, as I found this to be the most effective 
+evaluation for noisy data; though when K = 6, this created the highest evaluation for the clean data.
+
+When choosing the distance, I found through testing that using the Euclidean distance produced the best result. 
+I use the function ‘calculateDistance()’ to do this.
+
+The K-NN classifier is complemented by the classify_squares() function, which I left unaltered 
+from the original baseline system.py.
+
+I chose K-NN, because I discovered it is more suitable for classifying chessboard images of this type. 
+Unlike other types of classifiers that make specific assumptions about how the data looks, K-NN is more flexible. 
+It doesn't require knowing the exact shape of the data distribution in advance, but is still effective at capturing 
+the patterns within the structure. This adaptability, plus how straightforward K-NN is to implement, made K-NN to 
+be a strong choice for the task.
+
+
+## Full-board Classification (Max 200 Words)
+
+For the full-board classification, I used the existing functionality developed for square classification. 
+Due to this, I didn’t need to change anything in ‘classify_boards()’ and instead used the implementation already 
+created with the original system.py. This design not only reduces redundancy but also ensures that the square 
+classification logic (the K-NN algorithm) is consistently applied to the full-board classification.
+
+## Performance
+
+My percentage correctness scores (to 1 decimal place) for the development data are as follows.
+
+High quality data:
+
+- Percentage Squares Correct: 97.9%
+- Percentage Boards Correct: 97.9%
+
+Noisy data:
+
+- Percentage Squares Correct: 93.6%
+- Percentage Boards Correct: 93.6%
+
+## Other information (Optional, Max 100 words)
+
+This is not needed.
