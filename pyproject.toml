@@ -1,0 +1,24 @@
+[project]
+name = "chessvision"
+version = "0.1.0"
+description = "Chess piece classifier (PCA + K-NN) extended from university coursework into a real-photo computer-vision pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy",
+    "pillow",
+    "scipy",
+]
+
+[project.optional-dependencies]
+cv = ["opencv-python"]
+dev = ["pytest", "ruff", "opencv-python"]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["system", "train", "evaluate"]
+packages = ["utils"]

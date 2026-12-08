@@ -1,1 +1,11 @@
 .DS_Store
+
+# Personal planning notes (not for the repository)
+docs/PLAN.md
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
